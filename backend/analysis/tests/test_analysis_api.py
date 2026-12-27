@@ -1,10 +1,16 @@
+from datetime import timedelta
+
 from django.urls import reverse
+from django.utils import timezone
 from rest_framework import status
 from rest_framework.test import APITestCase
 
 from accounts.models import User
 from analysis.models import AnalysisStatus, MoodAnalysis, WeeklyInsight
 from journal.models import JournalEntry
+
+# Inside the dashboard's default 90-day window, whatever day the tests run.
+RECENT_DATE = timezone.now().date() - timedelta(days=1)
 
 
 class WeeklyInsightApiTests(APITestCase):
@@ -69,7 +75,7 @@ class DashboardApiTests(APITestCase):
 
     def test_dashboard_with_data(self):
         entry = JournalEntry.objects.create(
-            user=self.user, entry_date="2026-07-01", content="Great day"
+            user=self.user, entry_date=RECENT_DATE, content="Great day"
         )
         MoodAnalysis.objects.create(
             entry=entry, mood_score=0.5, themes=["work"], status=AnalysisStatus.DONE
@@ -82,10 +88,10 @@ class DashboardApiTests(APITestCase):
 
     def test_dashboard_averages_multiple_entries_same_day(self):
         entry_one = JournalEntry.objects.create(
-            user=self.user, entry_date="2026-07-01", content="Good morning"
+            user=self.user, entry_date=RECENT_DATE, content="Good morning"
         )
         entry_two = JournalEntry.objects.create(
-            user=self.user, entry_date="2026-07-01", content="Rough evening"
+            user=self.user, entry_date=RECENT_DATE, content="Rough evening"
         )
         MoodAnalysis.objects.create(entry=entry_one, mood_score=0.8, status=AnalysisStatus.DONE)
         MoodAnalysis.objects.create(entry=entry_two, mood_score=0.2, status=AnalysisStatus.DONE)

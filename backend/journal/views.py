@@ -1,4 +1,4 @@
-from django.db import transaction
+from django.db import connection, transaction
 from rest_framework import viewsets
 
 from analysis.tasks import analyze_journal_entry
@@ -19,7 +19,16 @@ class JournalEntryViewSet(viewsets.ModelViewSet):
         if date_to:
             queryset = queryset.filter(entry_date__lte=date_to)
         if theme:
-            queryset = queryset.filter(analysis__themes__contains=[theme])
+            if connection.features.supports_json_field_contains:
+                queryset = queryset.filter(analysis__themes__contains=[theme])
+            else:
+                # SQLite (e.g. PythonAnywhere free plan) has no JSON containment lookup.
+                matching_ids = [
+                    entry_id
+                    for entry_id, themes in queryset.values_list("id", "analysis__themes")
+                    if themes and theme in themes
+                ]
+                queryset = queryset.filter(id__in=matching_ids)
         return queryset
 
     def perform_create(self, serializer):
