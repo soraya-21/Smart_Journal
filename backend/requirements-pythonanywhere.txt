@@ -1,0 +1,3 @@
+-r requirements.txt
+# MySQL driver (MySQL is included in every PythonAnywhere plan; Postgres is a paid add-on)
+mysqlclient

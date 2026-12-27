@@ -18,5 +18,6 @@ requests
 pywebpush
 tzdata
 gunicorn
+whitenoise
 pytest
 pytest-django
