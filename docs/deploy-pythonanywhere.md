@@ -3,7 +3,7 @@
 Sur PythonAnywhere il n'y a ni Docker ni Redis. Le backend tourne donc ainsi :
 
 - **Django** est servi par le WSGI de PythonAnywhere (onglet *Web*).
-- **MySQL** sert de base de données (inclus dans tous les plans ; Postgres est une option payante).
+- **SQLite** (plan gratuit) ou **MySQL** (plans payants) sert de base de données.
 - **Celery** est en mode *eager* (`CELERY_TASK_ALWAYS_EAGER=1`) : l'analyse Gemini s'exécute directement pendant la requête qui crée ou modifie une entrée (quelques secondes), sans worker ni Redis.
 - **Les tâches périodiques** passent par l'onglet *Tasks* :
   - `send_reminders` toutes les heures ;
@@ -30,7 +30,19 @@ mkvirtualenv --python=python3.12 smart_journal   # ou la version la plus récent
 pip install -r backend/requirements-pythonanywhere.txt
 ```
 
-## 3. Base de données MySQL
+## 3. Base de données
+
+### Plan gratuit : SQLite
+
+MySQL n'est pas disponible sur les comptes gratuits. SQLite (un simple fichier) convient pour un usage personnel. Il n'y a rien à créer : la ligne suivante dans le `.env` suffit, et `migrate` crée le fichier.
+
+```ini
+DATABASE_URL=sqlite:////home/USER/Smart_Journal/backend/db.sqlite3
+```
+
+Le fichier `db.sqlite3` contient toutes les données : sauvegardez-le régulièrement (téléchargement depuis l'onglet *Files*).
+
+### Plan payant : MySQL
 
 1. Onglet *Databases* : définir un mot de passe MySQL.
 2. Créer une base nommée `smart_journal`. Son nom complet sera `USER$smart_journal`.
