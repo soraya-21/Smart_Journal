@@ -29,3 +29,5 @@ postgres_data/
 
 # Celery beat
 celerybeat-schedule*
+.neon
+.env.local
