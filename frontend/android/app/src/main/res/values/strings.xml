@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Journal Intelligent</string>
+    <string name="title_activity_main">Journal Intelligent</string>
+    <string name="package_name">com.votrenom.journal</string>
+    <string name="custom_url_scheme">com.votrenom.journal</string>
+</resources>
