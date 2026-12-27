@@ -3,6 +3,7 @@ import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
 import { SunBlob } from '../components/illustrations/SunBlob'
+import { googleSignInAvailable } from '../utils/platform'
 
 export function RegisterPage() {
   const { register, googleLogin } = useAuth()
@@ -65,13 +66,17 @@ export function RegisterPage() {
           </button>
         </form>
 
-        <div className="auth-divider">or</div>
-        <div className="google-login-wrapper">
-          <GoogleLogin
-            onSuccess={(response) => handleGoogleSuccess(response.credential)}
-            onError={() => setError('Could not sign in with Google.')}
-          />
-        </div>
+        {googleSignInAvailable && (
+          <>
+            <div className="auth-divider">or</div>
+            <div className="google-login-wrapper">
+              <GoogleLogin
+                onSuccess={(response) => handleGoogleSuccess(response.credential)}
+                onError={() => setError('Could not sign in with Google.')}
+              />
+            </div>
+          </>
+        )}
 
         <p>
           Already have an account? <Link to="/login">Log in</Link>

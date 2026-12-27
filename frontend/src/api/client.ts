@@ -29,7 +29,10 @@ apiClient.interceptors.response.use(
   (response) => response,
   async (error) => {
     const originalRequest = error.config
-    if (error.response?.status === 401 && !originalRequest._retry) {
+    // A 401 from login/register/google means bad credentials, not an expired session:
+    // let the page show the error instead of refreshing and reloading.
+    const isAuthRequest = /\/auth\/(login|register|google)\/?$/.test(originalRequest?.url ?? '')
+    if (error.response?.status === 401 && !originalRequest._retry && !isAuthRequest) {
       originalRequest._retry = true
       try {
         refreshPromise ??= refreshAccessToken()
