@@ -1,3 +1,25 @@
--r requirements.txt
-# MySQL driver (MySQL is included in every PythonAnywhere plan; Postgres is a paid add-on)
+# Lean production set for PythonAnywhere (512 MB disk on the free plan).
+# Create the virtualenv with --system-site-packages so the preinstalled
+# pandas / numpy / cryptography are reused instead of downloaded.
+# Not needed there: gunicorn (PA serves WSGI), psycopg2 (MySQL), redis (eager Celery),
+# pytest / pytest-django (tests).
+Django>=5.0,<5.1
+djangorestframework
+djangorestframework-simplejwt
+django-cors-headers
+django-filter
+celery
+django-celery-results
+httpx
+pydantic
+pandas
+numpy
+python-dotenv
+django-environ
+google-auth
+requests
+pywebpush
+tzdata
+whitenoise
+# MySQL driver (MySQL is included in every PythonAnywhere plan)
 mysqlclient
